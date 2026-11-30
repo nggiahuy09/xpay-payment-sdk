@@ -1,0 +1,270 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.xperise.xpay.partner",
+    "module": "flutter_release",
+    "version": "3.1130.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.1.0"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "io.flutter",
+          "module": "flutter_embedding_release",
+          "version": {
+            "requires": "1.0.0-83675ed27633283e7fc296c8bca22e841224c096"
+          }
+        },
+        {
+          "group": "io.flutter",
+          "module": "armeabi_v7a_release",
+          "version": {
+            "requires": "1.0.0-83675ed27633283e7fc296c8bca22e841224c096"
+          }
+        },
+        {
+          "group": "io.flutter",
+          "module": "arm64_v8a_release",
+          "version": {
+            "requires": "1.0.0-83675ed27633283e7fc296c8bca22e841224c096"
+          }
+        },
+        {
+          "group": "io.flutter",
+          "module": "x86_64_release",
+          "version": {
+            "requires": "1.0.0-83675ed27633283e7fc296c8bca22e841224c096"
+          }
+        },
+        {
+          "group": "com.spencerccf.app_settings",
+          "module": "app_settings_release",
+          "version": {
+            "requires": "3.1130.1"
+          }
+        },
+        {
+          "group": "io.flutter.plugins.flutter_plugin_android_lifecycle",
+          "module": "flutter_plugin_android_lifecycle_release",
+          "version": {
+            "requires": "3.1130.1"
+          }
+        },
+        {
+          "group": "io.flutter.plugins.imagepicker",
+          "module": "image_picker_android_release",
+          "version": {
+            "requires": "3.1130.1"
+          }
+        },
+        {
+          "group": "dev.steenbakker.mobile_scanner",
+          "module": "mobile_scanner_release",
+          "version": {
+            "requires": "3.1130.1"
+          }
+        },
+        {
+          "group": "dev.flutter.plugins.nfcmanager",
+          "module": "nfc_manager_release",
+          "version": {
+            "requires": "3.1130.1"
+          }
+        },
+        {
+          "group": "com.baseflow.permissionhandler",
+          "module": "permission_handler_android_release",
+          "version": {
+            "requires": "3.1130.1"
+          }
+        },
+        {
+          "group": "io.flutter.plugins.urllauncher",
+          "module": "url_launcher_android_release",
+          "version": {
+            "requires": "3.1130.1"
+          }
+        },
+        {
+          "group": "com.xperise.xpay.payment",
+          "module": "xpay_payment_sdk_release",
+          "version": {
+            "requires": "3.1130.1"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "flutter_release-3.1130.1.aar",
+          "url": "flutter_release-3.1130.1.aar",
+          "size": 8168874,
+          "sha512": "0c2c49f0dc50a4997bbabccf22e131a143cebfff625ba32ab24812b5b91cc4b67160bf4031e758540a7b900e8b237cbaf1bd738dff05805e2f699edd232d8377",
+          "sha256": "c9f83a15cb8d0291d0a3b7729a64b8b7f7a375f1a8739d6b6ac9f637c23632c9",
+          "sha1": "2ba4edd52696cf7953adf4b9d98ead0f90fc8314",
+          "md5": "7d8142e1d8f2ab61d23c26fdbcbfa04a"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "io.flutter",
+          "module": "flutter_embedding_release",
+          "version": {
+            "requires": "1.0.0-83675ed27633283e7fc296c8bca22e841224c096"
+          }
+        },
+        {
+          "group": "io.flutter",
+          "module": "armeabi_v7a_release",
+          "version": {
+            "requires": "1.0.0-83675ed27633283e7fc296c8bca22e841224c096"
+          }
+        },
+        {
+          "group": "io.flutter",
+          "module": "arm64_v8a_release",
+          "version": {
+            "requires": "1.0.0-83675ed27633283e7fc296c8bca22e841224c096"
+          }
+        },
+        {
+          "group": "io.flutter",
+          "module": "x86_64_release",
+          "version": {
+            "requires": "1.0.0-83675ed27633283e7fc296c8bca22e841224c096"
+          }
+        },
+        {
+          "group": "com.spencerccf.app_settings",
+          "module": "app_settings_release",
+          "version": {
+            "requires": "3.1130.1"
+          }
+        },
+        {
+          "group": "io.flutter.plugins.flutter_plugin_android_lifecycle",
+          "module": "flutter_plugin_android_lifecycle_release",
+          "version": {
+            "requires": "3.1130.1"
+          }
+        },
+        {
+          "group": "io.flutter.plugins.imagepicker",
+          "module": "image_picker_android_release",
+          "version": {
+            "requires": "3.1130.1"
+          }
+        },
+        {
+          "group": "dev.steenbakker.mobile_scanner",
+          "module": "mobile_scanner_release",
+          "version": {
+            "requires": "3.1130.1"
+          }
+        },
+        {
+          "group": "dev.flutter.plugins.nfcmanager",
+          "module": "nfc_manager_release",
+          "version": {
+            "requires": "3.1130.1"
+          }
+        },
+        {
+          "group": "com.baseflow.permissionhandler",
+          "module": "permission_handler_android_release",
+          "version": {
+            "requires": "3.1130.1"
+          }
+        },
+        {
+          "group": "io.flutter.plugins.urllauncher",
+          "module": "url_launcher_android_release",
+          "version": {
+            "requires": "3.1130.1"
+          }
+        },
+        {
+          "group": "com.xperise.xpay.payment",
+          "module": "xpay_payment_sdk_release",
+          "version": {
+            "requires": "3.1130.1"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "flutter_release-3.1130.1.aar",
+          "url": "flutter_release-3.1130.1.aar",
+          "size": 8168874,
+          "sha512": "0c2c49f0dc50a4997bbabccf22e131a143cebfff625ba32ab24812b5b91cc4b67160bf4031e758540a7b900e8b237cbaf1bd738dff05805e2f699edd232d8377",
+          "sha256": "c9f83a15cb8d0291d0a3b7729a64b8b7f7a375f1a8739d6b6ac9f637c23632c9",
+          "sha1": "2ba4edd52696cf7953adf4b9d98ead0f90fc8314",
+          "md5": "7d8142e1d8f2ab61d23c26fdbcbfa04a"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "flutter_release-3.1130.1-sources.jar",
+          "url": "flutter_release-3.1130.1-sources.jar",
+          "size": 1347,
+          "sha512": "9d6dadf2fe8f84e302504837e859c3b4a14ac93310676e0da280af90963cab5abf77ad5e8ff50859abeac9d48f8ae3ceda05b606aed5e1e3b91f4789e1de1b92",
+          "sha256": "abf0d637a35ec01d8f56e8ea3fe8f0d9479260a070010101796080eee3893c55",
+          "sha1": "7a626178258da429f1c329e0541f78459c58aac0",
+          "md5": "a30a13e0639e024413cdd3b94a28360d"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseJavaDocPublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "flutter_release-3.1130.1-javadoc.jar",
+          "url": "flutter_release-3.1130.1-javadoc.jar",
+          "size": 261624,
+          "sha512": "c3928fa7d33f791b46567c83566310484c06cfab3c515e961a97505c1a2d269703defe8b1ac20386e3b210e507f2d6d27dfad8bbd4e9743b9cf234a7c985735b",
+          "sha256": "739c234e0be7400fbf84c283b2b937780a36582d4280943408b08e27be93ab13",
+          "sha1": "e39b202732245db258aa23fc58d67b774dbc30a4",
+          "md5": "95366da130b99a25b9942cc9ceaf3bc8"
+        }
+      ]
+    }
+  ]
+}
