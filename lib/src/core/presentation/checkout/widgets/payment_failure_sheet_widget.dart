@@ -41,7 +41,10 @@ final class _PaymentFailureSheetWidgetState extends State<PaymentFailureSheetWid
     final failure = widget.failure;
     final kind = failure.kind;
     final reason = failure.reason;
-    final detail = failure.detail;
+    final showsSupportCode = switch (failure.route) {
+      PaymentFailureRoute.retryInSdk || PaymentFailureRoute.retryInPartner => failure.showsBody == false,
+      PaymentFailureRoute.callHotline || PaymentFailureRoute.checkRide || PaymentFailureRoute.switchMethod => true,
+    };
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -52,15 +55,15 @@ final class _PaymentFailureSheetWidgetState extends State<PaymentFailureSheetWid
           backgroundColor: reason.backgroundColor,
           iconColor: reason.iconColor,
           icon: reason.icon,
-          body: kind.getBody(locale) ?? viewLocale.systemErrorBody,
+          body: failure.showsBody ? kind.getBody(locale) ?? viewLocale.systemErrorBody : viewLocale.supportCodeBody,
           title: kind.getTitle(locale),
         ),
-        if (detail != null) ...[
-          const SizedBox(height: 8.0),
-          XPTextBodyWidget.extraSmall(detail, color: XPColorText.subtle, textAlign: TextAlign.center),
-        ],
         const SizedBox(height: 16.0),
         _PaymentFailureInfoRowWidget(label: locale.payment.xpay.entryRideRefLabel, value: widget.rideRef),
+        if (showsSupportCode) ...[
+          const SizedBox(height: 8.0),
+          _PaymentFailureInfoRowWidget(label: viewLocale.supportCodeLabel, value: failure.supportCode),
+        ],
         ...switch (failure.route) {
           PaymentFailureRoute.retryInSdk => [
             const SizedBox(height: 32.0),
@@ -75,8 +78,6 @@ final class _PaymentFailureSheetWidgetState extends State<PaymentFailureSheetWid
             XPButtonFilled.medium(label: viewLocale.backToCheckout, onPressed: () => _pop(PaymentFailureSheetAction.backToCheckout)),
           ],
           PaymentFailureRoute.callHotline || PaymentFailureRoute.checkRide || PaymentFailureRoute.switchMethod => [
-            const SizedBox(height: 8.0),
-            _PaymentFailureInfoRowWidget(label: viewLocale.supportCodeLabel, value: failure.supportCode),
             const SizedBox(height: 24.0),
             XPTextHighlightWidget.small(viewLocale.hotlineCallBody, textAlign: TextAlign.center),
             const SizedBox(height: 12.0),

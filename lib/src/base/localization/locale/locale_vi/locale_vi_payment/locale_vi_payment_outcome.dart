@@ -17,6 +17,8 @@ final class $XPLocaleVIPaymentOutcome implements $XPLocaleBasePaymentOutcome {
   @override
   String get supportCodeLabel => 'Mã lỗi';
   @override
+  String get supportCodeBody => 'Không thể hoàn tất thanh toán. Khi gọi tổng đài XPAY, hãy đọc mã lỗi bên dưới.';
+  @override
   String get hotlineCopiedLabel => 'Đã sao chép số tổng đài. Dán vào ứng dụng gọi điện để gọi.';
   @override
   String get hotlineConfirmLabel => 'Tôi đã gọi và xác nhận với tổng đài';

@@ -4,6 +4,12 @@ All notable changes to the XPay Payment SDK are listed here. From 3.1118.2 the v
 
 Entries marked **Breaking** need a change in your app.
 
+## 3.1130.2
+
+### Changed
+
+1. The failure popup shows the reason only for card and company policy failures. For system, wallet and payment session failures it shows a general message and the error code instead, on every popup, not only when the driver is asked to call XPay support. The popup no longer shows the raw decline code under the reason. Nothing changes in your app.
+
 ## 3.1130.1
 
 ### Added

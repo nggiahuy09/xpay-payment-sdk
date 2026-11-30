@@ -117,6 +117,12 @@ void main() {
       }
     });
 
+    test('only card and company policy failures tell the driver the reason', () {
+      for (final kind in PaymentFailureKind.values) {
+        expect(kind.showsBody, kind.supportCode.startsWith('CRD') || kind.supportCode.startsWith('POL'), reason: kind.name);
+      }
+    });
+
     test('three failed retries show the retries exhausted code', () {
       const failure = PaymentFailureEntity(kind: PaymentFailureKind.insufficientFunds, errorCode: 'insufficient_funds');
 

@@ -23,6 +23,8 @@ final class PaymentFailureEntity with Equatable {
 
   String get supportCode => kind.supportCode;
 
+  bool get showsBody => kind.showsBody;
+
   PaymentFailureEntity toRetriesExhausted() =>
       PaymentFailureEntity(kind: PaymentFailureKind.retriesExhausted, authId: authId, errorCode: errorCode, pendingAuthId: pendingAuthId, isResumable: isResumable);
 
@@ -40,54 +42,55 @@ final class PaymentFailureEntity with Equatable {
 }
 
 enum PaymentFailureKind {
-  cardInactive(PaymentFailureRoute.retryInSdk, PaymentFailureReason.paymentDeclined, 'CRD001'),
-  cardBlocked(PaymentFailureRoute.retryInSdk, PaymentFailureReason.paymentDeclined, 'CRD002'),
-  cardExpired(PaymentFailureRoute.retryInSdk, PaymentFailureReason.paymentDeclined, 'CRD003'),
-  cardOutsideValidityWindow(PaymentFailureRoute.retryInSdk, PaymentFailureReason.paymentDeclined, 'CRD004'),
-  channelNotAllowed(PaymentFailureRoute.retryInSdk, PaymentFailureReason.paymentDeclined, 'CRD005'),
-  cardLinkInactive(PaymentFailureRoute.retryInSdk, PaymentFailureReason.paymentDeclined, 'CRD006'),
-  merchantNotAllowed(PaymentFailureRoute.retryInSdk, PaymentFailureReason.paymentDeclined, 'CRD007'),
-  insufficientFunds(PaymentFailureRoute.retryInSdk, PaymentFailureReason.paymentDeclined, 'CRD008'),
-  cardLimitExceeded(PaymentFailureRoute.retryInSdk, PaymentFailureReason.paymentDeclined, 'CRD009'),
-  servicePaymentInsufficientFunds(PaymentFailureRoute.retryInSdk, PaymentFailureReason.paymentDeclined, 'WAL001'),
-  verificationExpired(PaymentFailureRoute.retryInSdk, PaymentFailureReason.paymentDeclined, 'CRD010'),
-  verificationFailed(PaymentFailureRoute.retryInSdk, PaymentFailureReason.paymentDeclined, 'CRD011'),
-  cardLocked(PaymentFailureRoute.retryInSdk, PaymentFailureReason.paymentDeclined, 'CRD012'),
-  velocityLimitExceeded(PaymentFailureRoute.retryInSdk, PaymentFailureReason.paymentDeclined, 'CRD013'),
-  tokenInvalidOrExpired(PaymentFailureRoute.retryInSdk, PaymentFailureReason.paymentDeclined, 'CRD014'),
-  resendLimitReached(PaymentFailureRoute.retryInSdk, PaymentFailureReason.paymentDeclined, 'CRD015'),
-  noRegisteredPhone(PaymentFailureRoute.retryInSdk, PaymentFailureReason.paymentDeclined, 'CRD016'),
-  staticCodeUnavailable(PaymentFailureRoute.retryInSdk, PaymentFailureReason.paymentDeclined, 'CRD017'),
-  otpDeliveryFailed(PaymentFailureRoute.retryInSdk, PaymentFailureReason.paymentDeclined, 'CRD018'),
-  cardNotFound(PaymentFailureRoute.retryInSdk, PaymentFailureReason.paymentDeclined, 'CRD019'),
-  rideCardNotFound(PaymentFailureRoute.retryInSdk, PaymentFailureReason.paymentDeclined, 'CRD020'),
-  chipUnusable(PaymentFailureRoute.retryInSdk, PaymentFailureReason.paymentDeclined, 'CRD021'),
-  chipReadFailed(PaymentFailureRoute.retryInSdk, PaymentFailureReason.paymentDeclined, 'CRD022'),
-  qrExpired(PaymentFailureRoute.retryInSdk, PaymentFailureReason.paymentDeclined, 'CRD023'),
-  fareChanged(PaymentFailureRoute.retryInPartner, PaymentFailureReason.fareChanged, 'SES001'),
-  sessionInvalid(PaymentFailureRoute.retryInPartner, PaymentFailureReason.sdkError, 'SES002'),
-  sessionUnavailable(PaymentFailureRoute.retryInPartner, PaymentFailureReason.sdkError, 'SES003'),
-  integrationError(PaymentFailureRoute.retryInPartner, PaymentFailureReason.sdkError, 'SES004'),
-  corporateBudgetExceeded(PaymentFailureRoute.callHotline, PaymentFailureReason.paymentDeclined, 'POL001'),
-  corporatePolicyRejected(PaymentFailureRoute.callHotline, PaymentFailureReason.paymentDeclined, 'POL002'),
-  policyCheckUnavailable(PaymentFailureRoute.callHotline, PaymentFailureReason.sdkError, 'POL003'),
-  xperiseWalletDeclined(PaymentFailureRoute.callHotline, PaymentFailureReason.paymentDeclined, 'WAL002'),
-  xperiseWalletUnavailable(PaymentFailureRoute.callHotline, PaymentFailureReason.sdkError, 'WAL003'),
-  corporateWalletRefused(PaymentFailureRoute.callHotline, PaymentFailureReason.paymentDeclined, 'WAL004'),
-  systemError(PaymentFailureRoute.callHotline, PaymentFailureReason.sdkError, 'SYS001'),
-  unauthorized(PaymentFailureRoute.callHotline, PaymentFailureReason.sdkError, 'SYS002'),
-  retriesExhausted(PaymentFailureRoute.callHotline, PaymentFailureReason.paymentDeclined, 'CRD024'),
-  rideAlreadyPaid(PaymentFailureRoute.checkRide, PaymentFailureReason.sdkError, 'RID001'),
-  rideNotFound(PaymentFailureRoute.checkRide, PaymentFailureReason.sdkError, 'RID002'),
-  verificationNotPending(PaymentFailureRoute.checkRide, PaymentFailureReason.sdkError, 'RID003'),
-  rideOnCorporateWallet(PaymentFailureRoute.switchMethod, PaymentFailureReason.sdkError, 'MTH001'),
-  rideNotOnCorporateWallet(PaymentFailureRoute.switchMethod, PaymentFailureReason.sdkError, 'MTH002');
+  cardInactive(route: PaymentFailureRoute.retryInSdk, reason: PaymentFailureReason.paymentDeclined, supportCode: 'CRD001', showsBody: true),
+  cardBlocked(route: PaymentFailureRoute.retryInSdk, reason: PaymentFailureReason.paymentDeclined, supportCode: 'CRD002', showsBody: true),
+  cardExpired(route: PaymentFailureRoute.retryInSdk, reason: PaymentFailureReason.paymentDeclined, supportCode: 'CRD003', showsBody: true),
+  cardOutsideValidityWindow(route: PaymentFailureRoute.retryInSdk, reason: PaymentFailureReason.paymentDeclined, supportCode: 'CRD004', showsBody: true),
+  channelNotAllowed(route: PaymentFailureRoute.retryInSdk, reason: PaymentFailureReason.paymentDeclined, supportCode: 'CRD005', showsBody: true),
+  cardLinkInactive(route: PaymentFailureRoute.retryInSdk, reason: PaymentFailureReason.paymentDeclined, supportCode: 'CRD006', showsBody: true),
+  merchantNotAllowed(route: PaymentFailureRoute.retryInSdk, reason: PaymentFailureReason.paymentDeclined, supportCode: 'CRD007', showsBody: true),
+  insufficientFunds(route: PaymentFailureRoute.retryInSdk, reason: PaymentFailureReason.paymentDeclined, supportCode: 'CRD008', showsBody: true),
+  cardLimitExceeded(route: PaymentFailureRoute.retryInSdk, reason: PaymentFailureReason.paymentDeclined, supportCode: 'CRD009', showsBody: true),
+  servicePaymentInsufficientFunds(route: PaymentFailureRoute.retryInSdk, reason: PaymentFailureReason.paymentDeclined, supportCode: 'WAL001', showsBody: false),
+  verificationExpired(route: PaymentFailureRoute.retryInSdk, reason: PaymentFailureReason.paymentDeclined, supportCode: 'CRD010', showsBody: true),
+  verificationFailed(route: PaymentFailureRoute.retryInSdk, reason: PaymentFailureReason.paymentDeclined, supportCode: 'CRD011', showsBody: true),
+  cardLocked(route: PaymentFailureRoute.retryInSdk, reason: PaymentFailureReason.paymentDeclined, supportCode: 'CRD012', showsBody: true),
+  velocityLimitExceeded(route: PaymentFailureRoute.retryInSdk, reason: PaymentFailureReason.paymentDeclined, supportCode: 'CRD013', showsBody: true),
+  tokenInvalidOrExpired(route: PaymentFailureRoute.retryInSdk, reason: PaymentFailureReason.paymentDeclined, supportCode: 'CRD014', showsBody: true),
+  resendLimitReached(route: PaymentFailureRoute.retryInSdk, reason: PaymentFailureReason.paymentDeclined, supportCode: 'CRD015', showsBody: true),
+  noRegisteredPhone(route: PaymentFailureRoute.retryInSdk, reason: PaymentFailureReason.paymentDeclined, supportCode: 'CRD016', showsBody: true),
+  staticCodeUnavailable(route: PaymentFailureRoute.retryInSdk, reason: PaymentFailureReason.paymentDeclined, supportCode: 'CRD017', showsBody: true),
+  otpDeliveryFailed(route: PaymentFailureRoute.retryInSdk, reason: PaymentFailureReason.paymentDeclined, supportCode: 'CRD018', showsBody: true),
+  cardNotFound(route: PaymentFailureRoute.retryInSdk, reason: PaymentFailureReason.paymentDeclined, supportCode: 'CRD019', showsBody: true),
+  rideCardNotFound(route: PaymentFailureRoute.retryInSdk, reason: PaymentFailureReason.paymentDeclined, supportCode: 'CRD020', showsBody: true),
+  chipUnusable(route: PaymentFailureRoute.retryInSdk, reason: PaymentFailureReason.paymentDeclined, supportCode: 'CRD021', showsBody: true),
+  chipReadFailed(route: PaymentFailureRoute.retryInSdk, reason: PaymentFailureReason.paymentDeclined, supportCode: 'CRD022', showsBody: true),
+  qrExpired(route: PaymentFailureRoute.retryInSdk, reason: PaymentFailureReason.paymentDeclined, supportCode: 'CRD023', showsBody: true),
+  fareChanged(route: PaymentFailureRoute.retryInPartner, reason: PaymentFailureReason.fareChanged, supportCode: 'SES001', showsBody: false),
+  sessionInvalid(route: PaymentFailureRoute.retryInPartner, reason: PaymentFailureReason.sdkError, supportCode: 'SES002', showsBody: false),
+  sessionUnavailable(route: PaymentFailureRoute.retryInPartner, reason: PaymentFailureReason.sdkError, supportCode: 'SES003', showsBody: false),
+  integrationError(route: PaymentFailureRoute.retryInPartner, reason: PaymentFailureReason.sdkError, supportCode: 'SES004', showsBody: false),
+  corporateBudgetExceeded(route: PaymentFailureRoute.callHotline, reason: PaymentFailureReason.paymentDeclined, supportCode: 'POL001', showsBody: true),
+  corporatePolicyRejected(route: PaymentFailureRoute.callHotline, reason: PaymentFailureReason.paymentDeclined, supportCode: 'POL002', showsBody: true),
+  policyCheckUnavailable(route: PaymentFailureRoute.callHotline, reason: PaymentFailureReason.sdkError, supportCode: 'POL003', showsBody: true),
+  xperiseWalletDeclined(route: PaymentFailureRoute.callHotline, reason: PaymentFailureReason.paymentDeclined, supportCode: 'WAL002', showsBody: false),
+  xperiseWalletUnavailable(route: PaymentFailureRoute.callHotline, reason: PaymentFailureReason.sdkError, supportCode: 'WAL003', showsBody: false),
+  corporateWalletRefused(route: PaymentFailureRoute.callHotline, reason: PaymentFailureReason.paymentDeclined, supportCode: 'WAL004', showsBody: false),
+  systemError(route: PaymentFailureRoute.callHotline, reason: PaymentFailureReason.sdkError, supportCode: 'SYS001', showsBody: false),
+  unauthorized(route: PaymentFailureRoute.callHotline, reason: PaymentFailureReason.sdkError, supportCode: 'SYS002', showsBody: false),
+  retriesExhausted(route: PaymentFailureRoute.callHotline, reason: PaymentFailureReason.paymentDeclined, supportCode: 'CRD024', showsBody: true),
+  rideAlreadyPaid(route: PaymentFailureRoute.checkRide, reason: PaymentFailureReason.sdkError, supportCode: 'RID001', showsBody: false),
+  rideNotFound(route: PaymentFailureRoute.checkRide, reason: PaymentFailureReason.sdkError, supportCode: 'RID002', showsBody: false),
+  verificationNotPending(route: PaymentFailureRoute.checkRide, reason: PaymentFailureReason.sdkError, supportCode: 'RID003', showsBody: false),
+  rideOnCorporateWallet(route: PaymentFailureRoute.switchMethod, reason: PaymentFailureReason.sdkError, supportCode: 'MTH001', showsBody: false),
+  rideNotOnCorporateWallet(route: PaymentFailureRoute.switchMethod, reason: PaymentFailureReason.sdkError, supportCode: 'MTH002', showsBody: false);
 
-  const PaymentFailureKind(this.route, this.reason, this.supportCode);
+  const PaymentFailureKind({required this.route, required this.reason, required this.supportCode, required this.showsBody});
 
   final PaymentFailureRoute route;
   final PaymentFailureReason reason;
   final String supportCode;
+  final bool showsBody;
 
   static PaymentFailureKind fromDecline(PaymentDeclineReason? value) => switch (value) {
     PaymentDeclineReason.insufficientFunds => PaymentFailureKind.insufficientFunds,
