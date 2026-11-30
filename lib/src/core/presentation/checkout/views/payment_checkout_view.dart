@@ -183,7 +183,12 @@ final class _PaymentCheckoutViewState extends State<PaymentCheckoutView> {
               onOtherMethodPressed: () => context.read<PaymentCheckoutBloc>().add(const PaymentCheckoutOtherMethodPressedEvent()),
               onRetryXpayPressed: () => context.read<PaymentCheckoutBloc>().add(const PaymentCheckoutRetryXpayPressedEvent()),
             ),
-            PaymentCheckoutHotlineWaitingState _ => PaymentCheckoutHotlineWaitView(order: widget.session.order, deadline: state.deadline, onBackPressed: _handleBack),
+            PaymentCheckoutHotlineWaitingState _ => PaymentCheckoutHotlineWaitView(
+              failure: state.failure,
+              order: widget.session.order,
+              deadline: state.deadline,
+              onBackPressed: _handleBack,
+            ),
             PaymentCheckoutPaidState _ => PaymentCheckoutPaidView(
               payment: state.payment,
               session: widget.session,

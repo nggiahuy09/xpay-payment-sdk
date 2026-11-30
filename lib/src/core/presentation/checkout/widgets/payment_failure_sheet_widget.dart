@@ -75,6 +75,8 @@ final class _PaymentFailureSheetWidgetState extends State<PaymentFailureSheetWid
             XPButtonFilled.medium(label: viewLocale.backToCheckout, onPressed: () => _pop(PaymentFailureSheetAction.backToCheckout)),
           ],
           PaymentFailureRoute.callHotline || PaymentFailureRoute.checkRide || PaymentFailureRoute.switchMethod => [
+            const SizedBox(height: 8.0),
+            _PaymentFailureInfoRowWidget(label: viewLocale.supportCodeLabel, value: failure.supportCode),
             const SizedBox(height: 24.0),
             XPTextHighlightWidget.small(viewLocale.hotlineCallBody, textAlign: TextAlign.center),
             const SizedBox(height: 12.0),

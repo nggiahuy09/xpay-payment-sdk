@@ -5,12 +5,14 @@ import '../../../../base/define/constant/constant.dart';
 import '../../../../base/localization/localization.dart';
 import '../../../../shared/helpers/helpers.dart';
 import '../../../../shared/widgets/widgets.dart';
+import '../../../domain/entities/payment_failure_entity.dart';
 import '../../../domain/entities/payment_order_entity.dart';
 import '../widgets/payment_checkout_scaffold_widget.dart';
 
 final class PaymentCheckoutHotlineWaitView extends StatelessWidget {
-  const PaymentCheckoutHotlineWaitView({super.key, required this.order, required this.deadline, required this.onBackPressed});
+  const PaymentCheckoutHotlineWaitView({super.key, required this.failure, required this.order, required this.deadline, required this.onBackPressed});
 
+  final PaymentFailureEntity failure;
   final PaymentOrderEntity order;
   final DateTime deadline;
   final void Function() onBackPressed;
@@ -43,6 +45,10 @@ final class PaymentCheckoutHotlineWaitView extends StatelessWidget {
                 label: locale.payment.xpay.amountToCollectLabel,
                 value: XPTextHighlightWidget.small(XPHelperCurrencyFormat.format(order.amount, currency: order.currency)),
               ),
+              const SizedBox(height: 12.0),
+              _PaymentCheckoutHotlineWaitRowWidget(label: locale.payment.xpay.entryRideRefLabel, value: XPTextHighlightWidget.small(order.externalRef)),
+              const SizedBox(height: 12.0),
+              _PaymentCheckoutHotlineWaitRowWidget(label: viewLocale.supportCodeLabel, value: XPTextHighlightWidget.small(failure.supportCode)),
             ],
           ),
         ),

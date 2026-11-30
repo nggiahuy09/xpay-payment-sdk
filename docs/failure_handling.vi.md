@@ -1,8 +1,10 @@
 # XPAY Payment SDK — Thanh toán không thành công
 
-Tài liệu nghiệp vụ cho đội mobile, backend và vận hành của đối tác: khi thanh toán qua XPAY không thành công thì SDK làm gì, tài xế thấy gì, kết quả trả về app là gì, và app, server đối tác phải làm gì tiếp theo.
+Tài liệu nghiệp vụ cho đội mobile, backend và vận hành của đối tác: khi thanh toán qua XPAY không thành công thì SDK làm gì, tài xế thấy gì, kết quả trả về app là gì, và app,
+server đối tác phải làm gì tiếp theo.
 
-Áp dụng cho Flutter, Android native và iOS native, từ bản SDK 3.1128.1. Tài liệu này thay cho `failure_categories.vi.md`: SDK không còn trả `failureCategory`, `isRetryable` theo nhóm lỗi hay `message` để app tự hiện popup.
+Áp dụng cho Flutter, Android native và iOS native, từ bản SDK 3.1128.1. Tài liệu này thay cho `failure_categories.vi.md`: SDK không còn trả `failureCategory`, `isRetryable` theo
+nhóm lỗi hay `message` để app tự hiện popup.
 
 ## Mục lục
 
@@ -18,10 +20,11 @@ Tài liệu nghiệp vụ cho đội mobile, backend và vận hành của đố
 
 ## 1. Tổng quan
 
-SDK tự xử lý mọi lỗi thanh toán trên màn hình của SDK: kiểm tra chuyến khi mở, thử lại, gợi ý gọi tổng đài, chờ tổng đài thanh toán dùm. Khi SDK đóng, app chỉ nhận **một** kết quả cuối và rẽ nhánh theo `status`.
+SDK tự xử lý mọi lỗi thanh toán trên màn hình của SDK: kiểm tra chuyến khi mở, thử lại, gợi ý gọi tổng đài, chờ tổng đài thanh toán dùm. Khi SDK đóng, app chỉ nhận **một** kết quả
+cuối và rẽ nhánh theo `status`.
 
 | SDK đảm nhận                                                                           | App và server đối tác đảm nhận                                               |
-| -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+|----------------------------------------------------------------------------------------|------------------------------------------------------------------------------|
 | Kiểm tra trạng thái chuyến mỗi lần mở (`GET /merchant/ride-payment`)                   | Màn thanh toán của app (màn 0), nơi tài xế chọn XPAY, tiền mặt hay cách khác |
 | Tự thử lại lỗi tạm thời, xin phiên mới qua `fetchSession` khi phiên hết hạn            | Xin phiên thanh toán (`payment-session`) và đưa xuống app                    |
 | Popup lỗi 4.1, màn 4.2 chọn cách thanh toán tiếp, màn 4.3 chờ tổng đài, màn 4 và màn D | Màn thanh toán thành công của app (5.1)                                      |
@@ -58,7 +61,7 @@ flowchart TD
 Mỗi lỗi rơi vào đúng một luồng. Luồng 0 và D không hiện popup 4.1.
 
 | Luồng                 | Khi nào                                                                                                                                                           | Tài xế thấy                                                                                                               | SDK đóng với                           |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
+|-----------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------|----------------------------------------|
 | 0 — SDK tự xử lý      | Mất mạng ngắn, máy chủ lỗi tạm thời, bị giới hạn tần suất, giao dịch đang xử lý, phiên hết hạn (khi app truyền `fetchSession`), nhập sai mã, chọn nhầm màn thẻ/ví | Loading lâu hơn một chút, hoặc lỗi báo ngay trên màn nhập mã                                                              | Không đóng                             |
 | A — Thử lại trong SDK | Thẻ hoặc mã của khách không dùng được: không đủ số dư, thẻ khoá, hết hạn, vượt hạn mức, sai mã quá số lần, quét sai, QR ví hết hạn                                | Popup 4.1, nút "Thử lại" về màn chọn phương thức để đổi thẻ hoặc cách thu. **3 lần thất bại liên tiếp thì chuyển sang C** | Không đóng                             |
 | B — Thử lại ở app     | Phiên thanh toán hỏng hoặc không xin lại được, cước vừa đổi, lỗi tích hợp                                                                                         | Popup 4.1, nút "Quay lại trang thanh toán"                                                                                | `retryInPartner`                       |
@@ -79,8 +82,10 @@ Bấm back trong lúc kiểm tra thì SDK đóng với `cancelled`.
 
 ### Popup 4.1 — Thanh toán không thành công
 
-1. Hiện lý do lỗi, mã chuyến (`XP-…`) để tài xế đọc cho tổng đài, và dòng "Tổng đài XPAY" kèm số 1900 2189.
-2. Chạm số tổng đài thì mở ứng dụng gọi điện với số điền sẵn. Máy không gọi được (máy tính bảng không SIM, máy ảo) thì SDK sao chép số và hiện "Đã sao chép số tổng đài. Dán vào ứng dụng gọi điện để gọi."
+1. Hiện lý do lỗi và mã chuyến (`XP-…`). Ở luồng C, popup hiện thêm "Mã lỗi" (vd `SYS001`, `POL002`) ngay dưới mã chuyến và dòng "Tổng đài XPAY" kèm số 1900 2189. Tài xế đọc mã
+   chuyến và mã lỗi cho tổng đài. Mã lỗi chỉ dành cho tổng đài XPAY: app không nhận và không cần đọc mã này.
+2. Chạm số tổng đài thì mở ứng dụng gọi điện với số điền sẵn. Máy không gọi được (máy tính bảng không SIM, máy ảo) thì SDK sao chép số và hiện "Đã sao chép số tổng đài. Dán vào ứng
+   dụng gọi điện để gọi."
 3. Chạm ra ngoài hoặc bấm back không đóng popup.
 4. Nút theo luồng: "Thử lại" (A), "Quay lại trang thanh toán" (B), ô tick và "Tiếp tục" (C).
 
@@ -94,7 +99,7 @@ Bấm back trong lúc kiểm tra thì SDK đóng với `cancelled`.
 
 ### Màn 4.3 — Đang chờ tổng đài thanh toán
 
-Màn có đồng hồ đếm ngược 5 phút và số tiền cần thu. SDK kiểm tra chuyến mỗi 5 giây, giãn dần tới 15 giây:
+Màn có đồng hồ đếm ngược 5 phút, số tiền cần thu, mã chuyến và mã lỗi của lần gọi tổng đài. SDK kiểm tra chuyến mỗi 5 giây, giãn dần tới 15 giây:
 
 1. Tổng đài đã thanh toán: sang màn 4.
 2. Tổng đài đóng chuyến không thu, hoặc chuyến bị huỷ: sang màn D.
@@ -116,14 +121,16 @@ Bấm "Quay lại" thì SDK đóng với `rideClosed`. Không thu thêm tiền c
 1. Đang hiện mã QR ví: SDK huỷ mã với XPAY trước rồi mới đóng, để khách không quét được mã cũ.
 2. Giao dịch thẻ đang chờ OTP/PIN: phiên không void được giao dịch, nên SDK trả `pendingAuthId` để server đối tác void, xem [mục 7](#7-giao-dịch-còn-treo-void-và-huỷ-qr).
 3. Trong lúc XPAY đang authorize thẻ hoặc xác thực mã, nút back bị vô hiệu hoá.
-4. App tự đóng màn hình SDK: SDK không hiện thêm màn nào và trả kết quả theo chỗ đang đứng. Đang ở màn 4.2 thì `otherMethod`, màn 4.3 thì `csPending`, màn 4 thì `paid`, màn D thì `rideClosed`, còn lại là `cancelled`. Nếu lúc đó XPAY đang authorize thẻ hoặc xác thực mã, SDK chờ kết quả rồi mới trả: thành công thì `paid`, chuyến vừa được trả, đóng hoặc huỷ thì `paid` hoặc `rideClosed`, bị từ chối hoặc lỗi thì `cancelled` (kèm `pendingAuthId` nếu còn giao dịch chờ mã).
+4. App tự đóng màn hình SDK: SDK không hiện thêm màn nào và trả kết quả theo chỗ đang đứng. Đang ở màn 4.2 thì `otherMethod`, màn 4.3 thì `csPending`, màn 4 thì `paid`, màn D thì
+   `rideClosed`, còn lại là `cancelled`. Nếu lúc đó XPAY đang authorize thẻ hoặc xác thực mã, SDK chờ kết quả rồi mới trả: thành công thì `paid`, chuyến vừa được trả, đóng hoặc huỷ
+   thì `paid` hoặc `rideClosed`, bị từ chối hoặc lỗi thì `cancelled` (kèm `pendingAuthId` nếu còn giao dịch chờ mã).
 
 ## 4. Kết quả trả về app
 
 `XPayPaymentResult` có các trường sau. Tên giá trị trên Android viết hoa có gạch dưới (`RETRY_IN_PARTNER`, `PAYMENT_DECLINED`…).
 
 | Trường              | Kiểu                  | Ý nghĩa                                                                                                                        |
-| ------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+|---------------------|-----------------------|--------------------------------------------------------------------------------------------------------------------------------|
 | `status`            | `XPayPaymentStatus`   | `paid`, `retryInPartner`, `otherMethod`, `csPending`, `rideClosed`, `cancelled`, `unavailable`                                 |
 | `isRetryable`       | `bool`                | `true` với `retryInPartner` và `cancelled`: app được mở lại XPAY ngay. `false` với các trạng thái còn lại                      |
 | `isSuccessful`      | `bool`                | `true` khi `status` là `paid`                                                                                                  |
@@ -146,7 +153,7 @@ Bấm "Quay lại" thì SDK đóng với `rideClosed`. Không thu thêm tiền c
 Mã lỗi của SDK khi `status` là `unavailable`:
 
 | Mã                        | Nguyên nhân                                                                                       |
-| ------------------------- | ------------------------------------------------------------------------------------------------- |
+|---------------------------|---------------------------------------------------------------------------------------------------|
 | `sdk_not_initialized`     | Gọi `start` trước khi `initialize` hoàn tất                                                       |
 | `sdk_busy`                | Gọi `start` khi một thanh toán khác chưa kết thúc                                                 |
 | `sdk_invalid_request`     | JSON phiên không đọc được. Chưa gửi gì lên XPAY                                                   |
@@ -160,7 +167,7 @@ Mã lỗi của SDK khi `status` là `unavailable`:
 ## 5. App đối tác làm gì với từng kết quả
 
 | `status`         | SDK đóng ở                                                                                          | `isRetryable` | App đối tác nên                                                                                                                                   | Báo `payment-failure`                         |
-| ---------------- | --------------------------------------------------------------------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+|------------------|-----------------------------------------------------------------------------------------------------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------|
 | `paid`           | Màn 4                                                                                               | `false`       | Hiện màn thành công (5.1). Xác nhận với backend bằng `externalRef`                                                                                | Không                                         |
 | `retryInPartner` | Popup 4.1 luồng B, "Quay lại trang thanh toán"                                                      | `true`        | Về màn thanh toán, cho tài xế mở lại XPAY bằng **phiên mới**. `note = cước đổi` thì hiện lại số tiền mới trước khi mở                             | Chỉ khi tài xế ở lại màn 0, không mở lại XPAY |
 | `otherMethod`    | Màn 4.2, "Thử lại với phương thức thanh toán khác"                                                  | `false`       | Void `pendingAuthId` nếu có, rồi về màn thanh toán để chọn cách khác                                                                              | Có                                            |
@@ -171,7 +178,8 @@ Mã lỗi của SDK khi `status` là `unavailable`:
 
 Quy tắc chung:
 
-1. **Mở lại XPAY luôn dùng phiên mới.** Backend gọi lại `POST /merchant/rides/{order_id}/payment-session` (phiên cũ bị thu hồi) rồi app truyền nguyên phản hồi mới vào `start`. Không giới hạn số lần mở lại.
+1. **Mở lại XPAY luôn dùng phiên mới.** Backend gọi lại `POST /merchant/rides/{order_id}/payment-session` (phiên cũ bị thu hồi) rồi app truyền nguyên phản hồi mới vào `start`.
+   Không giới hạn số lần mở lại.
 2. **Có `pendingAuthId` thì void trước khi thu cách khác**, nếu không `paid_cash` bị từ chối với `409 ride_payment_pending`.
 3. **Không tự hiện popup lỗi thứ hai.** Tài xế đã thấy lý do và số tổng đài trên popup 4.1; app chỉ cần đưa tài xế về màn thanh toán.
 4. **Lưu kết quả** (`status`, `failure`, `pendingAuthId`, thời điểm) cùng chuyến trên backend đối tác, làm căn cứ khi xử lý khiếu nại và đối soát.
@@ -198,7 +206,7 @@ Content-Type: application/json
 Chỉ merchant key cha gọi được (`403 parent_key_required` với key khác). Chuyến giữ mở, tổng đài XPAY thấy cảnh báo và xử lý. Báo nhiều lần thì tổng đài thấy nhiều dòng.
 
 | Trường        | Bắt buộc | Giá trị                                                                                 |
-| ------------- | -------- | --------------------------------------------------------------------------------------- |
+|---------------|----------|-----------------------------------------------------------------------------------------|
 | `reason`      | Có       | Chọn theo hai bước bên dưới                                                             |
 | `amount`      | Có       | Chuỗi số tiền VND khách phải trả (`fare` + `sub_fee`). Với `paid_cash`: số khách đã trả |
 | `sub_fee`     | Không    | Phụ phí nằm trong `amount` (cầu đường, bến bãi…)                                        |
@@ -211,7 +219,7 @@ Chỉ merchant key cha gọi được (`403 parent_key_required` với key khác
 Bước 1, do app đối tác quyết theo chuyện xảy ra ở màn thanh toán:
 
 | Cuối cùng ở màn 0                                                         | `reason`           | Gửi kèm                                                                                     |
-| ------------------------------------------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------- |
+|---------------------------------------------------------------------------|--------------------|---------------------------------------------------------------------------------------------|
 | Khách trả tiền mặt, hoặc cách khác ngoài XPAY (thẻ ngân hàng, ví điện tử) | `paid_cash`        | `amount` là số khách trả; `note` ghi cách trả nếu không phải tiền mặt. Chuyến hoàn tất ngay |
 | Khách không chịu trả                                                      | `customer_refused` | `note`. Chuyến giữ mở cho tổng đài                                                          |
 | Chưa thu được, để tổng đài xử lý                                          | Theo bước 2        | Chuyến giữ mở cho tổng đài                                                                  |
@@ -219,7 +227,7 @@ Bước 1, do app đối tác quyết theo chuyện xảy ra ở màn thanh toá
 Bước 2, khi chưa thu được gì: gửi nguyên `failure.reason`, `failure.authId` và `failure.note` của kết quả.
 
 | SDK đóng vì                                                                 | `failure.reason`   | `failure.authId`, `failure.note`                                                   |
-| --------------------------------------------------------------------------- | ------------------ | ---------------------------------------------------------------------------------- |
+|-----------------------------------------------------------------------------|--------------------|------------------------------------------------------------------------------------|
 | 4.3 hết 5 phút hoặc back (`csPending`)                                      | `payment_declined` | Giao dịch thẻ bị từ chối gần nhất (chuyến ví: không có); `chờ tổng đài quá 5 phút` |
 | 4.2 "Phương thức khác", trước đó thẻ hoặc ví bị từ chối, hoặc hết 3 lần thử | `payment_declined` | Giao dịch thẻ bị từ chối gần nhất                                                  |
 | 4.2 "Phương thức khác", trước đó lỗi hệ thống                               | `sdk_error`        | `note` là mã lỗi                                                                   |
@@ -234,8 +242,10 @@ Không báo khi `paid`, `rideClosed`, và khi app mở lại XPAY sau `retryInPa
 
 Khách muốn trả tiền mặt ở màn 0 thì server báo `reason: "paid_cash"` **trước khi** tài xế nhận tiền:
 
-1. `200`: chuyến hoàn tất ở số tiền đó (`ride_status: "completed"`, `final_fare`), tổng đài không trừ thẻ được nữa. Tài xế nhận tiền. Không trừ thẻ, không trừ ví công ty. Gửi lại cùng số tiền thì nhận lại đúng kết quả cũ.
-2. `409 ride_payment_pending`: còn giao dịch chờ mã (`details.auth_id`) hoặc mã QR chưa xác nhận (`details.intent_id`). Dọn theo [mục 7](#7-giao-dịch-còn-treo-void-và-huỷ-qr) rồi báo lại.
+1. `200`: chuyến hoàn tất ở số tiền đó (`ride_status: "completed"`, `final_fare`), tổng đài không trừ thẻ được nữa. Tài xế nhận tiền. Không trừ thẻ, không trừ ví công ty. Gửi lại
+   cùng số tiền thì nhận lại đúng kết quả cũ.
+2. `409 ride_payment_pending`: còn giao dịch chờ mã (`details.auth_id`) hoặc mã QR chưa xác nhận (`details.intent_id`). Dọn theo [mục 7](#7-giao-dịch-còn-treo-void-và-huỷ-qr) rồi
+   báo lại.
 3. `409 ride_already_paid`: chuyến đã có người trả, thường là tổng đài trừ thẻ trong lúc chờ. **Không nhận tiền mặt**; đã nhận thì trả lại khách. Hiện màn thành công 5.1.
 4. `404 ride_not_found`: không có chuyến này của merchant, hoặc chuyến đã huỷ.
 
@@ -244,16 +254,17 @@ XPAY khoá theo chuyến: tổng đài trừ thẻ và `paid_cash` không thể 
 ## 7. Giao dịch còn treo: void và huỷ QR
 
 | Còn treo                          | Có trong                                                               | Cách dọn                                                                                                      |
-| --------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+|-----------------------------------|------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------|
 | Giao dịch thẻ đang chờ OTP/PIN    | `pendingAuthId`, hoặc `details.auth_id` của `409 ride_payment_pending` | Server gọi `POST /merchant/payments/{auth_id}/void` bằng merchant key, hoặc chờ tự hết hạn sau khoảng 10 phút |
 | Mã QR ví chưa được khách xác nhận | `details.intent_id` của `409 ride_payment_pending`                     | `POST /merchant/payment-intents/{intent_id}/cancel`. SDK đã tự huỷ mã QR khi đóng bình thường                 |
 
 ## 8. Mã lỗi theo luồng
 
-Bảng tra cứu cho đội vận hành và hỗ trợ. App không cần đọc các mã này: SDK đã chọn luồng và câu thông báo. Mã từ chối lấy từ `decline_reason` của giao dịch, mã API lấy từ `code` của response lỗi; cả hai nằm trong `failure.errorCode`.
+Bảng tra cứu cho đội vận hành và hỗ trợ. App không cần đọc các mã này: SDK đã chọn luồng và câu thông báo. Mã từ chối lấy từ `decline_reason` của giao dịch, mã API lấy từ `code`
+của response lỗi; cả hai nằm trong `failure.errorCode`.
 
 | Luồng | Mã                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|-------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | 0     | Timeout, mất kết nối, HTTP 5xx, `429`, `request_in_flight`: tự gửi lại tối đa 3 lần. `service_payment_in_flight`: authorize lại tối đa 3 lần. `corporate_wallet_unavailable`: gửi lại mã thêm 2 lần. `ride_payment_session_expired`: gọi `fetchSession`. Mã OTP/PIN sai, hết hạn, `otp_not_pending`, gửi mã quá nhiều lần: báo trên màn nhập mã. `ride_on_corporate_wallet`, `ride_not_on_corporate_wallet`: chuyển sang màn ví hoặc màn thẻ                                                                                                                                                                                                                                                                                                                                                               |
 | A     | `insufficient_funds`, `card_inactive`, `card_blocked`, `card_expired`, `card_outside_validity_window`, `card_link_inactive`, `per_transaction_limit_exceeded`, `daily_limit_exceeded`, `monthly_limit_exceeded`, `merchant_not_allowed`, `mcc_not_allowed`, `channel_not_allowed`, `velocity_limit_exceeded`, `token_invalid_or_expired`, `verification_code_required`, `verification_code_invalid`, `verification_expired`, `otp_expired`, `card_locked_too_many_attempts`, `chip_cryptogram_invalid`, `chip_nonce_replayed`, `chip_counter_replay`, `chip_credential_revoked`, `chip_credential_not_active`, `service_payment_insufficient_funds`, `not_found`, `ride_card_not_found`, `no_registered_phone`, `static_code_unavailable`, `otp_delivery_failed`, `resend_limit_reached`; mã QR ví hết hạn |
 | B     | `ride_payment_session_revoked`, `409 amount_locked`, `sdk_session_amount_changed` (cước đổi); `ride_payment_session_invalid`; `ride_payment_session_expired` khi không có `fetchSession` hoặc `fetchSession` lỗi; `422 amount_locked`, `validation_failed`, `unsupported_entry_mode`, `idempotency_conflict`, `forbidden_sub_account_allocation` (lỗi tích hợp)                                                                                                                                                                                                                                                                                                                                                                                                                                            |
@@ -263,7 +274,7 @@ Bảng tra cứu cho đội vận hành và hỗ trợ. App không cần đọc 
 ## 9. Tình huống thường gặp
 
 | Tình huống                                                              | SDK                                                               | Tài xế và app đối tác                                                                                                                            |
-| ----------------------------------------------------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+|-------------------------------------------------------------------------|-------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------|
 | Thẻ không đủ số dư, bị khoá hoặc hết hạn                                | Luồng A: "Thử lại" để khách đổi thẻ hoặc cách thu                 | Khách đưa thẻ khác. Sau 3 lần vẫn lỗi, SDK chuyển sang gọi tổng đài                                                                              |
 | Khách không có thẻ khác và không chịu trả tiền mặt                      | Luồng C sau 3 lần                                                 | Tài xế gọi tổng đài. Tổng đài kiểm tra với doanh nghiệp rồi thanh toán dùm, hoặc thống nhất cách khác. Không thu được thì báo `customer_refused` |
 | XPAY gián đoạn, không gửi được mã                                       | Luồng 0 tự thử lại, rồi luồng C                                   | **Không thu tiền mặt trước khi gọi tổng đài.** Tổng đài thanh toán dùm khi cần. Không quy lỗi cho khách hay tài xế                               |

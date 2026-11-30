@@ -42,13 +42,14 @@ final class PaymentCheckoutOptionsState extends PaymentCheckoutState {
 }
 
 final class PaymentCheckoutHotlineWaitingState extends PaymentCheckoutState {
-  const PaymentCheckoutHotlineWaitingState({required super.method, required super.attempt, required this.deadline, required this.keepsMethod});
+  const PaymentCheckoutHotlineWaitingState({required super.method, required super.attempt, required this.failure, required this.deadline, required this.keepsMethod});
 
+  final PaymentFailureEntity failure;
   final DateTime deadline;
   final bool keepsMethod;
 
   @override
-  List<Object?> get props => [...super.props, deadline, keepsMethod];
+  List<Object?> get props => [...super.props, failure, deadline, keepsMethod];
 }
 
 final class PaymentCheckoutPaidState extends PaymentCheckoutState {

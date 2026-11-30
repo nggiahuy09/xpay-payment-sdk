@@ -355,7 +355,7 @@ void main() {
       final bloc = await _waitForHotline(tester, _declined('corporate_monthly_limit_exceeded', 'auth-1'));
 
       await tester.pump(const Duration(minutes: 4, seconds: 59));
-      expect(bloc.state, isA<PaymentCheckoutHotlineWaitingState>());
+      expect(bloc.state, isA<PaymentCheckoutHotlineWaitingState>().having((s) => s.failure.supportCode, 'supportCode', 'POL001'));
 
       await tester.pump(const Duration(seconds: 1));
       expect(

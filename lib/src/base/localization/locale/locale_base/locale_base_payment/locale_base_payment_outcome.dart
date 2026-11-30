@@ -9,6 +9,7 @@ abstract class $XPLocaleBasePaymentOutcome {
   String get backToCheckout;
   String get hotlineCallBody;
   String get hotlineNumberLabel;
+  String get supportCodeLabel;
   String get hotlineCopiedLabel;
   String get hotlineConfirmLabel;
   String get continueLabel;

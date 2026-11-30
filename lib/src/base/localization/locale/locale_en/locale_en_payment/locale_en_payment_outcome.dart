@@ -15,6 +15,8 @@ final class $XPLocaleENPaymentOutcome implements $XPLocaleBasePaymentOutcome {
   @override
   String get hotlineNumberLabel => 'XPAY hotline';
   @override
+  String get supportCodeLabel => 'Error code';
+  @override
   String get hotlineCopiedLabel => 'Hotline number copied. Paste it into your phone app to call.';
   @override
   String get hotlineConfirmLabel => 'I have called and confirmed with the hotline';

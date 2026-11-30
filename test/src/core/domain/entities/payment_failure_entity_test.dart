@@ -107,6 +107,24 @@ void main() {
     });
   });
 
+  group('support codes', () {
+    test('every failure has its own code the driver can read to the hotline', () {
+      final codes = PaymentFailureKind.values.map((kind) => kind.supportCode).toList();
+
+      expect(codes.toSet().length, codes.length);
+      for (final kind in PaymentFailureKind.values) {
+        expect(kind.supportCode, matches(RegExp(r'^(CRD|SES|POL|WAL|SYS|RID|MTH)\d{3}$')), reason: kind.name);
+      }
+    });
+
+    test('three failed retries show the retries exhausted code', () {
+      const failure = PaymentFailureEntity(kind: PaymentFailureKind.insufficientFunds, errorCode: 'insufficient_funds');
+
+      expect(failure.supportCode, 'CRD008');
+      expect(failure.toRetriesExhausted().supportCode, 'CRD024');
+    });
+  });
+
   test('three failed retries keep the trail but call the hotline', () {
     const failure = PaymentFailureEntity(kind: PaymentFailureKind.insufficientFunds, authId: 'auth-1', errorCode: 'insufficient_funds');
 

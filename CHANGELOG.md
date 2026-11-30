@@ -4,6 +4,12 @@ All notable changes to the XPay Payment SDK are listed here. From 3.1118.2 the v
 
 Entries marked **Breaking** need a change in your app.
 
+## 3.1130.1
+
+### Added
+
+1. The failure popup that asks the driver to call XPay support shows an error code (for example `SYS001`) under the ride reference. The "waiting for XPay support" screen shows the ride reference and the same error code. The driver reads both to XPay support. The code is not part of `XPayPaymentResult`; nothing changes in your app.
+
 ## 3.1128.1
 
 Moves the handling of an unsuccessful payment into the SDK, following the new XPay failure flow, and replaces the result type. **Breaking**: every app must change how it reads the result. See [docs/failure_handling.vi.md](docs/failure_handling.vi.md) (Vietnamese) for the flows, the screens and what your app and backend do with each result.

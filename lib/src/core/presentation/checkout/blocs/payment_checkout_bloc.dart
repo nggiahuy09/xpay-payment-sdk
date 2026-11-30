@@ -227,7 +227,9 @@ final class PaymentCheckoutBloc extends Bloc<PaymentCheckoutEvent, PaymentChecko
     _isHotlineWaiting = true;
     _pollCount = 0;
     _hotlineTimer = Timer(_kHotlineWaitLimit, () => maybeAdd(const _HotlineTimedOutEvent()));
-    emit(PaymentCheckoutHotlineWaitingState(method: _method, attempt: _attempt, keepsMethod: _keepsMethod, deadline: DateTime.now().add(_kHotlineWaitLimit)));
+
+    final deadline = DateTime.now().add(_kHotlineWaitLimit);
+    emit(PaymentCheckoutHotlineWaitingState(method: _method, attempt: _attempt, failure: _trailedFailure, deadline: deadline, keepsMethod: _keepsMethod));
     _schedulePoll();
   }
 
@@ -298,16 +300,8 @@ final class PaymentCheckoutBloc extends Bloc<PaymentCheckoutEvent, PaymentChecko
   bool _emitSettled(Emitter<PaymentCheckoutState> emit, RidePaymentStatusEntity status) {
     final payment = status.payment;
     if (payment != null) {
-      _emitPaid(
-        emit,
-        PaymentCheckoutPaymentEntity(
-          paidBy: payment.paidBy,
-          authId: payment.authId,
-          currency: _order.currency,
-          externalRef: status.externalRef.isEmpty ? _order.externalRef : status.externalRef,
-          amount: payment.amount,
-        ),
-      );
+      final externalRef = status.externalRef.isEmpty ? _order.externalRef : status.externalRef;
+      _emitPaid(emit, PaymentCheckoutPaymentEntity(paidBy: payment.paidBy, authId: payment.authId, currency: _order.currency, externalRef: externalRef, amount: payment.amount));
       return true;
     }
 
@@ -363,21 +357,20 @@ final class PaymentCheckoutBloc extends Bloc<PaymentCheckoutEvent, PaymentChecko
     errorCode: decline?.rawErrorCode,
   );
 
-  void _logFailure(PaymentFailureEntity failure) {
-    _logger.logBusiness(
-      input: {
-        'route': failure.route.name,
-        'kind': failure.kind.name,
-        'error_code': failure.errorCode,
-        'auth_id': failure.authId,
-        'attempt': _attempt,
-        'retry_in_sdk_count': _retryInSdkCount,
-      },
-      category: XPayLogCategory.behavior,
-      level: XPayLogLevel.warn,
-      action: 'checkout_failure',
-      feature: 'payment',
-      reason: failure.kind.name,
-    );
-  }
+  void _logFailure(PaymentFailureEntity failure) => _logger.logBusiness(
+    input: {
+      'route': failure.route.name,
+      'kind': failure.kind.name,
+      'support_code': failure.supportCode,
+      'error_code': failure.errorCode,
+      'auth_id': failure.authId,
+      'attempt': _attempt,
+      'retry_in_sdk_count': _retryInSdkCount,
+    },
+    category: XPayLogCategory.behavior,
+    level: XPayLogLevel.warn,
+    action: 'checkout_failure',
+    feature: 'payment',
+    reason: failure.kind.name,
+  );
 }
