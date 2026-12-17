@@ -4,6 +4,12 @@ All notable changes to the XPay Payment SDK are listed here. From 3.1118.2 the v
 
 Entries marked **Breaking** need a change in your app.
 
+## 3.1217.1
+
+### Changed
+
+1. Documentation only. The guides now say to use the base URL of the same environment as the backend that opens the sessions: a session opened on sandbox does not work with the production base URL. The example app's README matches the app again. The SDK code is the same as 3.1130.2; nothing changes in your app.
+
 ## 3.1130.2
 
 ### Changed

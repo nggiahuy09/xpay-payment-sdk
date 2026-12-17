@@ -79,7 +79,7 @@ dependencies:
   xpay_payment_sdk:
     git:
       url: https://github.com/nggiahuy09/xpay-payment-sdk.git
-      ref: v3.1130.2
+      ref: v3.1217.1
 ```
 
 To update, change `ref` to a newer tag and run `flutter pub get`. Read [CHANGELOG.md](CHANGELOG.md) first: the version number does not follow Semantic Versioning, so the changelog is where breaking changes are listed.
@@ -179,6 +179,8 @@ await XPayPayment.initialize(
 | `environment` | The XPay API base URL for sandbox or production. XPay provides both.          |
 | `language`    | `XPayLanguage.vi` (default) or `XPayLanguage.en`. Applies to the SDK screens. |
 | `onLog`       | Optional. See [Logging](#logging).                                            |
+
+Use the base URL of the same environment as the backend that opens the sessions: a session opened on sandbox does not work with the production base URL, and the other way round. Take the base URL from your app's build configuration (flavor, build configuration) rather than hard-coding one value.
 
 ## Take a payment
 

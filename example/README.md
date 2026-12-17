@@ -5,17 +5,16 @@ A minimal host app for the XPay payment SDK. It uses only the public API in `pac
 ## Run
 
 ```bash
-flutter run --dart-define=XPAY_BASE_URL=<sandbox base url> --dart-define=XPAY_SESSION_TOKEN=<sandbox session token>
+flutter run --dart-define=XPAY_BASE_URL=<sandbox base url> --dart-define=XPAY_SESSION_JSON='<payment-session response JSON>'
 ```
 
-Both values can also be typed into the app. A session token covers one ride and expires after 15 minutes, so paste a fresh one from your backend for each payment. The session locks the payment amount: the amount typed into the app must equal the `amount` the session was opened with, otherwise XPay answers `amount_locked`. With "Attach ride details", the fare is the amount, the sub fee is 0 and the distance is 8.5 km, so open the session with the same values.
+Both values can also be typed into the app. The base URL must belong to the same environment as the backend that opened the session. A session lasts 15 minutes and covers one ride, so get a new one from your backend for each payment.
 
 ## What it shows
 
-1. Initializing the SDK with an environment, a language and a log callback.
-2. Disabling payment methods that `XPayPayment.isSupported` rejects on the device.
-3. Starting a payment with a session token, optionally with ride details, and printing the `XPayPaymentResult`.
-4. Keeping the external reference after a failed payment, so a retry reuses the idempotency key, and generating a new one after a successful payment.
-5. The SDK's business events from `onLog`.
+1. Initializing the SDK with an environment, a language and a log callback, and initializing again when the base URL or the language changes.
+2. Starting a payment with `XPayPaymentRequest.fromSession` and printing the `XPayPaymentResult`.
+3. What `fetchSession` does when the session expires: return a renewed session JSON you pasted, throw, hang, or not be passed at all.
+4. The SDK's business events from `onLog`.
 
 NFC tap needs a real Android phone with NFC.

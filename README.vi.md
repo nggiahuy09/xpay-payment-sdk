@@ -105,7 +105,7 @@ dependencies:
   xpay_payment_sdk:
     git:
       url: https://github.com/nggiahuy09/xpay-payment-sdk.git
-      ref: v3.1130.2
+      ref: v3.1217.1
 ```
 
 Nâng cấp: đổi `ref` sang tag mới rồi chạy `flutter pub get`. Đọc [CHANGELOG.md](CHANGELOG.md) trước, vì số phiên bản không theo Semantic Versioning nên breaking change chỉ được ghi ở đó.
@@ -335,6 +335,8 @@ Thứ tự kiểm tra trước khi mở màn hình:
 | Trường    | Kiểu     | Bắt buộc | Mô tả                                                          |
 | --------- | -------- | -------- | -------------------------------------------------------------- |
 | `baseUrl` | `String` | Có       | Base URL của XPay API. XPay cung cấp URL sandbox và production |
+
+Dùng base URL cùng môi trường với backend đã mở phiên: phiên mở trên sandbox không dùng được với base URL production, và ngược lại. Nên lấy base URL từ cấu hình build của app (flavor, build configuration) thay vì ghi cứng một giá trị.
 
 ### `XPayLanguage`
 
